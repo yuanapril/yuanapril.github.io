@@ -102,84 +102,60 @@
     box-shadow: 0 3px 6px rgba(123, 183, 140, 0.2);
 }
 
-/* TL;DR Section - Shows only first line when closed */
-.pub-tldr-collapsible {
-    margin: 0.9rem 0;
-    background: linear-gradient(135deg, #f8fef9 0%, #f0faf3 100%);
-    border-radius: 6px;
-    border: 1px solid #d0e8d5;
-    border-left: 4px solid #7bb78c;
-    overflow: hidden;
-}
-
-.pub-tldr-collapsible summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 1em;
-    padding-right: 6em;
-    position: relative;
-    color: #333;
-    font-size: 0.9em;
-    line-height: 1.6;
+/* Keyword tags under the title. Pink: model or agent approach. Orange: method or task. The last takes the color of its setting on the
+   About page: digital, physical or personal. */
+.keywords {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    gap: 0.4rem;
+    margin: 0.5rem 0;
+
+    span {
+        padding: 0.2em 0.75em;
+        border-radius: 1em;
+        font-size: 0.8em;
+        line-height: 1.4;
+    }
+    .model { color: #db2977; background: #fbe9f1; }
+    .method { color: #d97605; background: #fbf1e6; }
+    .digital { color: #174a8c; background: #e6eef8; }
+    .physical { color: #0e8c95; background: #e4f5f6; }
+    .personal { color: #1f9676; background: #e5f7f1; }
 }
 
-.pub-tldr-collapsible summary::-webkit-details-marker {
-    display: none;
-}
-
-.pub-tldr-collapsible summary .tldr-label {
-    font-weight: 700;
-    color: #7bb78c;
-    flex-shrink: 0;
-    margin-right: 0.3em;
-}
-
-.pub-tldr-collapsible summary .tldr-text {
-    flex: 1;
-    min-width: 0;
-}
-
-/* When closed: truncate to one line */
-.pub-tldr-collapsible:not([open]) summary .tldr-text {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* When open: show full text with wrapping */
-.pub-tldr-collapsible[open] summary .tldr-text {
-    white-space: normal;
-}
-
-/* More button - GREEN THEME */
-.pub-tldr-collapsible summary::after {
-    content: "more ▼";
-    position: absolute;
-    right: 1em;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #5fa876;
-    font-weight: 600;
+/* TL;DR panel: one line when folded. Opens while the mouse is over it, or with a tap or the keyboard. */
+.pub-tldr-collapsible {
+    margin: 0.9rem 0;
+    padding: 0.7em 1em;
+    background: #f7f8fa;
+    border-radius: 8px;
     font-size: 0.9em;
-    border: 2px solid #7bb78c;
-    padding: 0.3em 0.8em;
-    border-radius: 4px;
-    background: white;
-    transition: all 0.2s ease;
-    flex-shrink: 0;
-}
+    line-height: 1.6;
 
-.pub-tldr-collapsible summary:hover::after {
-    background: #f0faf3;
-}
-
-.pub-tldr-collapsible[open] summary::after {
-    content: "less ▲";
-    top: 1em;
-    transform: none;
+    summary {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        max-height: 1.6em;
+        overflow: hidden;
+        list-style: none;
+        color: #6b7280;
+        cursor: pointer;
+    }
+    summary::-webkit-details-marker {
+        display: none;
+    }
+    .tldr-label {
+        color: #1f2937;
+        font-weight: 600;
+    }
+    &:hover summary,
+    &[open] summary,
+    summary:focus-visible {
+        display: block;
+        max-height: 40em;
+        transition: max-height 0.5s ease-in 0.1s;
+    }
 }
 
 .content > hr {
@@ -197,10 +173,6 @@
     
     .pub-content h3 {
         font-size: 1em;
-    }
-    
-    .pub-tldr-collapsible summary {
-        padding-right: 5.5em;
     }
 }
 
@@ -237,14 +209,5 @@
     
     .pub-tldr-collapsible {
         font-size: 0.85em;
-    }
-    
-    .pub-tldr-collapsible summary {
-        padding-right: 5em;
-    }
-    
-    .pub-tldr-collapsible summary::after {
-        font-size: 0.8em;
-        padding: 0.2em 0.6em;
     }
 }

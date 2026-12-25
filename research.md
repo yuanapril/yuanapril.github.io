@@ -1,4 +1,31 @@
-## Publications
+## Selected Publications
+
+Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ&hl=en) for the complete list.
+
+---
+
+<div class="publication-item">
+  <div class="pub-image">
+    <img src="imgs/harness_map.svg" alt="Harness-MAP overview: naive search in harness space compared with resolution-adaptive search over a structure-token map">
+    <div class="pub-tag">arXiv 2026</div>
+  </div>
+  <div class="pub-content">
+    <h3>Harness-MAP: Budget-Efficient Harness Search via Structure-Token Factorization</h3>
+    <div class="keywords"><span class="model">Harness Evolution</span><span class="method">Quality-Diversity Search</span><span class="digital">Spatial Navigation</span></div>
+    <p class="pub-authors"><strong>Mei Yuan</strong>, Yingshan Chang, Daniel Fried, Yonatan Bisk</p>
+    <div class="pub-links">
+      <a href="https://drive.google.com/file/d/1y0b185BGWgLylrryYU_cPm4ZFyRX8sHR/view?usp=sharing" class="pub-link">📄 Paper</a>
+      <a href="https://harness-map.github.io/" class="pub-link">🌐 Project</a>
+      <a href="https://github.com/Harness-MAP/harness-map" class="pub-link">💻 Code</a>
+    </div>
+    <details class="pub-tldr-collapsible">
+      <summary>
+        <span class="tldr-label">TL;DR:</span>
+        <span class="tldr-text">A budget-efficient way to search for diverse, high-quality agent harnesses. Harness-MAP factorizes graph-level program structures from token-level implementations, then searches this map with adaptive resolution. With a frozen Qwen3-VL-30B, it lifts task success from 10.7% to 100% on SpatialWorld-3DGames (39 evaluations) and from 10% to 90% on BALROG-MiniHack (41 evaluations).</span>
+      </summary>
+    </details>
+  </div>
+</div>
 
 ---
 
@@ -10,8 +37,9 @@
   </div>
   <div class="pub-content">
     <h3>O-VAD: Industrial Video Anomaly Detection through Object-Centric State Tracking and Reasoning</h3>
+    <div class="keywords"><span class="model">Agentic Reasoning</span><span class="method">Object-Centric Tracking</span><span class="physical">Anomaly Detection</span></div>
     <p class="pub-authors"><strong>Mei Yuan</strong>, Qi Long, Qifeng Wu, Zhenyang Li, Yizhou Zhao, Lei Wang, Yang Liu, Min Xu</p>
-    <p class="pub-venue">Accepted by ECCV 2026</p>
+    <p class="pub-venue">Published at ECCV 2026</p>
     <div class="pub-links">
       <a href="https://drive.google.com/file/d/1kE6cSwALmTYqyC2leGMQvrLtCSFhlk8t/view?usp=drive_link" class="pub-link">📄 Paper</a>
       <a href="#" class="pub-link">📊 Project</a>
@@ -27,6 +55,32 @@
 
 ---
 
+<div class="publication-item">
+  <div class="pub-image">
+    <img src="imgs/ojat.png" alt="O-JAT teaser comparing zero-shot models, existing agents, and object-centric joint agentic training">
+    <div class="pub-tag">arXiv 2026</div>
+  </div>
+  <div class="pub-content">
+    <h3>O-JAT: Object-centric Reasoning-Action-Observation Joint Agentic Training for Video Understanding</h3>
+    <div class="keywords"><span class="model">Agentic Tool-Use</span><span class="method">Agentic RL</span><span class="physical">Video Understanding</span></div>
+    <p class="pub-authors">Qi Long, Ziyi Rong, <strong>Mei Yuan</strong> (project lead), Yizhou Zhao, Lei Wang, Yang Liu, Min Xu</p>
+    <div class="pub-links">
+      <a href="https://arxiv.org/abs/2612.06478" class="pub-link">📄 Paper</a>
+      <a href="https://o-jat.github.io/" class="pub-link">🌐 Project</a>
+      <a href="https://github.com/o-jat/O-JAT" class="pub-link">💻 Code</a>
+    </div>
+    <details class="pub-tldr-collapsible">
+      <summary>
+        <span class="tldr-label">TL;DR:</span>
+        <span class="tldr-text">An agentic video understanding system that pairs a lightweight Qwen3-VL-8B orchestrator with object-centric visual grounding tools. A three-stage training strategy jointly improves reasoning, action, and tool observation. O-JAT outperforms GPT-4o and recent agentic systems on physics-based anomaly detection (Phys-AD, 0.552 AUROC) and human-object interaction (HanDyVQA, 0.674 accuracy).</span>
+      </summary>
+    </details>
+  </div>
+</div>
+
+---
+
+{% comment %} Time-STaR is hidden. Remove this line and the endcomment line below to show it again.
 <div class="publication-item">
   <div class="pub-image">
     <img src="imgs/tstar.png" alt="Time-STaR Framework">
@@ -51,14 +105,17 @@
 </div>
 
 ---
+{% endcomment %}
 
 <div class="publication-item">
   <div class="pub-image">
     <img src="imgs/speakout.png" alt="Pronunciation Coaching System">
     <!-- <div class="pub-tag">CHI 2026</div> -->
+    <div class="pub-tag">Master's Thesis</div>
   </div>
   <div class="pub-content">
     <h3>Guiding Grasp and Growth: Multi-Modal Detection and Feedback on Accented Mispronunciation</h3>
+    <div class="keywords"><span class="model">Multi-Agent Collaboration</span><span class="model">Human-in-the-Loop</span><span class="method">Multimodal Content Generation</span><span class="personal">Pronunciation Coaching</span></div>
     <p class="pub-authors"><strong>Mei Yuan</strong>, Boting Li</p>
     <p class="pub-venue">Brief version of master's thesis</p>
     <div class="pub-links">
@@ -108,6 +165,7 @@
   </div>
   <div class="pub-content">
     <h3>DiffuVST: Narrating Fictional Scenes with Global-History-Guided Denoising Models</h3>
+    <div class="keywords"><span class="model">Diffusion LM</span><span class="method">Non-Autoregressive Generation</span><span class="digital">Visual Storytelling</span></div>
     <p class="pub-authors">Shengguang Wu, <strong>Mei Yuan</strong>, Qi Su</p>
     <p class="pub-venue">Findings of EMNLP 2023</p>
     <div class="pub-links">
@@ -132,6 +190,7 @@
   </div>
   <div class="pub-content">
     <h3>A Person Re-identification Approach Focusing on the Occlusion Problem and Ranking Optimization</h3>
+    <div class="keywords"><span class="model">Vision Transformer</span><span class="method">Ranking Optimization</span><span class="physical">Person Re-ID</span></div>
     <p class="pub-authors">Wenkai Zheng, <strong>Mei Yuan</strong></p>
     <p class="pub-venue">ACM Multimedia 2022 (MMSports Workshop)</p>
     <div class="pub-links">
@@ -148,5 +207,3 @@
 </div>
 
 ---
-
-### Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ&hl=en) for the complete list.

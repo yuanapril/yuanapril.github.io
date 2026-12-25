@@ -1,8 +1,87 @@
 @import "vars";
 
+/* Kaiti for the Chinese name in the page title. The font file only holds the two characters of the name. */
+@font-face {
+    font-family: 'KaiTiWeb';
+    src: url('../fonts/kaiti-name.woff2') format('woff2');
+    font-display: swap;
+}
+
+/* Bold words on the About page: about three quarters of the way from semibold (600) to bold (700). The font has no
+   weight in between, so this is semibold with slightly thicker strokes. Raise or lower 0.03em to adjust. */
+.content > p > strong, #research-agenda strong, .env {
+    font-weight: 600;
+    -webkit-text-stroke: 0.03em currentColor;
+}
+
+/* Digital / physical / personal: one color each, for the words and for links to the works done in that setting. */
+.digital, .content a.digital {
+    color: #174a8c;
+}
+.physical, .content a.physical {
+    color: #14a3ad;
+}
+.personal, .content a.personal {
+    color: #2fb48f;
+}
+
+/* The words also get a matching icon, and are never split across lines. */
+.env {
+    white-space: nowrap;
+    &::before {
+        content: '';
+        display: inline-block;
+        width: 1.05em;
+        height: 1.05em;
+        margin-right: 0.2em;
+        vertical-align: -0.15em;
+        background: center / contain no-repeat;
+    }
+    &.digital::before { background-image: url('../imgs/digital.svg'); }
+    &.physical::before { background-image: url('../imgs/physical.svg'); }
+    &.personal::before { background-image: url('../imgs/personal.svg'); }
+}
+
+/* Text button that opens and closes a folded block. The arrow points right when closed, down when open. */
+.fold-toggle {
+    margin: 0 0 0 0.25em;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: $accent;
+    white-space: nowrap;
+    cursor: pointer;
+    &:hover {
+        text-decoration: underline;
+    }
+    &::before {
+        content: '';
+        display: inline-block;
+        margin-right: 0.35em;
+        border-left: 0.42em solid currentColor;
+        border-top: 0.28em solid transparent;
+        border-bottom: 0.28em solid transparent;
+        transition: transform 0.2s ease;
+    }
+    &[aria-expanded="true"]::before {
+        transform: rotate(90deg);
+    }
+}
+
 .content {
+    /* Space under the header line on a page that starts with text instead of a heading. */
+    > p:first-child {
+        margin-top: 28px;
+    }
     a:hover {
         text-decoration: underline;
+    }
+    /* The (A) and (B) lines: indented, with wrapped text lined up after the letter. */
+    .direction {
+        margin: 0.4em 0 0 1.6em;
+        padding-left: 1.55em;
+        text-indent: -1.55em;
     }
     ol {
         counter-reset: list;
@@ -56,5 +135,93 @@
     img {
         text-align: center;
         width: 100%;
+    }
+    /* The opened research agenda sits in a bordered box. */
+    #research-agenda {
+        margin-top: 1.2em;
+        padding: 20px 24px;
+        border: 1px solid #c5dccb;
+        border-radius: 10px;
+        > :first-child {
+            margin-top: 0;
+        }
+        > :last-child {
+            margin-bottom: 0;
+        }
+        @media (max-width: $small-width) {
+            padding: 14px;
+        }
+    }
+    /* Agenda intro. The figure takes half the width and is cut to the height of the text beside it, which leaves
+       panels A and B in view. The button shows all of it. On small screens it is stacked and not cut. */
+    .overview-panel {
+        display: flex;
+        gap: 24px;
+        margin: 1em 0;
+        > p {
+            flex: 1;
+            margin: 0;
+        }
+        figure {
+            flex: 0 0 50%;
+            position: relative;
+            margin: 0;
+            overflow: hidden;
+        }
+        figure > img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            cursor: zoom-in;
+        }
+        @media (max-width: 800px) {
+            display: block;
+            figure {
+                margin: 1.2em 0;
+            }
+            figure > img {
+                position: static;
+                display: block;
+            }
+        }
+    }
+    .zoom-button {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        box-sizing: border-box;
+        width: 18px;
+        height: 18px;
+        padding: 2px;
+        border: 1px solid #c9d3ea;
+        border-radius: 4px;
+        background: #fff;
+        color: #555;
+        line-height: 0;
+        cursor: pointer;
+        &:hover {
+            color: #fff;
+            background: $accent;
+            border-color: $accent;
+        }
+    }
+    .figure-full {
+        box-sizing: border-box;
+        width: 1200px;
+        max-width: 94vw;
+        max-height: 94vh;
+        padding: 16px;
+        border: 0;
+        border-radius: 10px;
+        outline: 0;
+        overflow: auto;
+        cursor: zoom-out;
+        &::backdrop {
+            background: rgba(0, 0, 0, 0.6);
+        }
+        img {
+            display: block;
+            min-width: 720px;
+        }
     }
 }
