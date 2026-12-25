@@ -109,6 +109,13 @@
         <div id="clustrmaps-widget"> 
             <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=70&t=n&d=IVLg6r6OAAEi-gvJwXfCGhXY3hGaV-BGRSBlgqersV0&co=ffffff&cmo=ffffff&cmn=ffffff&ct=ffffff'></script>
         </div>
+        {% if page.url == "/" %}
+        <!-- MapMyVisitors counts the visits to the first page (statistics: https://mapmyvisitors.com/web/1ca89).
+             The map is not shown: its box has no height, is out of the page flow, and can be neither seen nor clicked. -->
+        <div id="mapmyvisitors-holder" style="position: absolute; width: 200px; height: 0; overflow: hidden; visibility: hidden;">
+            <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=GUxFNy7-lFwFMPtQiFqXvDy8jIzCy2Hv0r_hvPa-tV4&cl=ffffff&w=a"></script>
+        </div>
+        {% endif %}
 
 <!--         <script>
           (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
