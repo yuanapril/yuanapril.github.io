@@ -1,0 +1,186 @@
+/* Miscellaneous page: two cat stickers that react to the mouse.
+   Pooh opens his mouth and eats cookies after a click. Purple puts on a grape crown and necklace. */
+
+.cats {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-end;
+    gap: 24px;
+    margin: 1.5em 0 2.5em;
+}
+.cat {
+    margin: 0;
+    text-align: center;
+    &:first-child { flex: 0 1 215px; }
+    &:last-child { flex: 0 1 250px; }
+    figcaption {
+        margin-top: 0.7em;
+        font-size: 0.9em;
+        line-height: 1.4;
+        color: #666;
+        strong {
+            display: block;
+            font-size: 1.15em;
+            color: #222;
+        }
+    }
+}
+.cat-stage {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.25s ease;
+    &:hover, &:focus-visible {
+        transform: rotate(-2deg) scale(1.03);
+    }
+    &:focus-visible {
+        outline: 2px solid #7bb78c;
+        outline-offset: 6px;
+        border-radius: 12px;
+    }
+    /* The white edge is part of the picture. The shadow lets it show on a white page. */
+    .cat-pic {
+        display: block;
+        width: 100%;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22)) drop-shadow(0 5px 12px rgba(0, 0, 0, 0.12));
+    }
+}
+
+/* "Feed me" / "Dress me up": shown on hover and keyboard focus, and always on touch screens. */
+.cat-tag {
+    position: absolute;
+    top: 3%;
+    right: -4%;
+    padding: 0.25em 0.8em;
+    border-radius: 1em;
+    background: #7bb78c;
+    color: #fff;
+    font-size: 0.9em;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+    &::after {
+        content: '';
+        position: absolute;
+        left: 18%;
+        bottom: -5px;
+        border: 6px solid transparent;
+        border-top-color: #7bb78c;
+        border-bottom: 0;
+    }
+    .cat-stage:hover &, .cat-stage:focus-visible & {
+        opacity: 1;
+        transform: none;
+    }
+    @media (hover: none) {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Pooh. Both pictures share one frame, so swapping them only changes the pose. */
+#pooh {
+    .open {
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+    }
+    &.eating .open { opacity: 1; }
+    &.eating .sit { opacity: 0; }
+    &.eating .cat-tag { opacity: 0; }
+    /* Each cookie starts beside him and flies to his mouth, at 38% / 29% of the frame. */
+    .treat {
+        position: absolute;
+        left: 38%;
+        top: 29%;
+        width: 17%;
+        opacity: 0;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+    }
+    .t1 { --x: -330%; --y: -90%; --r: -40deg; }
+    .t2 { --x: 380%; --y: -150%; --r: 50deg; }
+    .t3 { --x: -300%; --y: 260%; --r: 30deg; }
+    .t4 { --x: 400%; --y: 120%; --r: -60deg; }
+    &.eating .treat { animation: cat-treat 0.6s ease-in both; }
+    &.eating .t1 { animation-delay: 0.25s; }
+    &.eating .t2 { animation-delay: 0.75s; }
+    &.eating .t3 { animation-delay: 1.25s; }
+    &.eating .t4 { animation-delay: 1.75s; }
+}
+@keyframes cat-treat {
+    0% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r));
+    }
+    15%, 85% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(0deg) scale(0.3);
+    }
+}
+
+/* Purple. The crown drops onto her head and the necklace appears under her chin. */
+#purple {
+    .crown, .necklace {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+    }
+    .crown {
+        left: 36%;
+        top: 2%;
+        width: 34%;
+        transform: translateY(-60%) rotate(-10deg);
+    }
+    .necklace {
+        left: 31%;
+        top: 60%;
+        width: 44%;
+        transform: scale(0.6);
+    }
+    &.dressed .crown {
+        opacity: 1;
+        transform: rotate(9deg);
+    }
+    &.dressed .necklace {
+        opacity: 1;
+        transform: rotate(3deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .cats {
+        flex-direction: column;
+        align-items: center;
+        gap: 36px;
+    }
+    .cat:first-child, .cat:last-child {
+        flex: none;
+        width: 70%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cat-stage, .cat-tag, #purple .crown, #purple .necklace {
+        transition: none;
+    }
+    #pooh.eating .treat {
+        animation: none;
+    }
+}

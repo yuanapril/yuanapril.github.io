@@ -22,3 +22,5 @@ nav:
    link: "research"
  - name: "Teaching"
    link: "teaching"
+ - name: "Miscellaneous"
+   link: "miscellaneous"
