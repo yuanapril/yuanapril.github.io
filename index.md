@@ -26,7 +26,7 @@ I have interned at [Apple AI/ML](https://machinelearning.apple.com/), where I le
 
 My research focuses on **grounding pretrained multimodal models in interactive worlds**, across <span class="env digital">digital</span>, <span class="env physical">physical</span>, and <span class="env personal">personal</span> environments. <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="research-agenda">my research agenda</button>
 
-(A) **Physics-aware representations** ([DiffuVST](https://aclanthology.org/2023.findings-emnlp.126/){: .digital} [Findings of EMNLP 2023], [person Re-ID](https://dl.acm.org/doi/abs/10.1145/3552437.3555692){: .physical} [ACMMM 2022 workshop], and time series forecasting [2022])
+(A) **Physics-aware omnimodal representations** ([DiffuVST](https://aclanthology.org/2023.findings-emnlp.126/){: .digital} [Findings of EMNLP 2023], [person Re-ID](https://dl.acm.org/doi/abs/10.1145/3552437.3555692){: .physical} [ACMMM 2022 workshop], and time series forecasting [2022])
 {: .direction}
 
 (B) **Agent harness evolution** that captures domain physics ([Harness-MAP](https://harness-map.github.io/){: .digital} [Preprint], [O-VAD](https://o-vad.github.io/){: .physical} [ECCV 2026], [O-JAT](https://o-jat.github.io/){: .physical}, and [SpeakOut](https://drive.google.com/file/d/1Cld1n7yeURCJH_tsa8Z_pG_sF3j9kN73/view?usp=drive_link){: .personal} [master's thesis 2024])

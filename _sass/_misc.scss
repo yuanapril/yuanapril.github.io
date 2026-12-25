@@ -1,5 +1,6 @@
 /* Miscellaneous page: two cat stickers that react to the mouse.
-   Pooh opens his mouth and eats cookies after a click. Purple puts on a grape crown and necklace. */
+   Pooh opens his mouth and eats cookies after a click. Purple puts on a small grape crown and a necklace with an
+   amethyst. */
 
 $cat-tag: #1f7f63;
 
@@ -175,7 +176,8 @@ $cat-tag: #1f7f63;
 
 /* Purple. Her picture has empty room above her head for the crown, so she is as tall as Pooh below it.
    The crown drops onto her head and the necklace appears under her chin.
-   The crown turns around the middle of its lower edge, which sits on her forehead at 56.3% / 21.8% of the picture;
+   The crown is small, a little over a third of the picture's width. It turns around the middle of its lower edge,
+   which sits on top of her head at 55.4% / 21.6% of the picture;
    her head is tilted by about 10 degrees. */
 #purple {
     .cat-tag {
@@ -190,12 +192,12 @@ $cat-tag: #1f7f63;
         transition: opacity 0.25s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .crown {
-        left: 33.4%;
-        top: 5%;
-        width: 45.8%;
-        transform-origin: 50% 98.1%;
+        left: 37.4%;
+        top: 9.7%;
+        width: 36%;
+        transform-origin: 50% 97%;
         transform: translateY(-45%) rotate(-8deg);
-        filter: drop-shadow(0 2px 2px rgba(60, 30, 0, 0.35));
+        filter: drop-shadow(0 1.5px 1.5px rgba(60, 30, 0, 0.32));
     }
     .necklace {
         left: 32.7%;

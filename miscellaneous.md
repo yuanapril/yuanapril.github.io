@@ -21,8 +21,9 @@ I have two cute cats, Pooh and Purple. You can play with them by clicking.
   <figure class="cat">
     <button type="button" id="purple" class="cat-stage" aria-pressed="false" aria-label="Dress Purple up">
       <img class="cat-pic" src="imgs/purple.webp" width="596" height="856" alt="Purple, a fluffy cream cat with green eyes, sitting">
-      <img class="crown" src="imgs/grape_crown.svg" alt="">
-      <img class="necklace" src="imgs/grape_necklace.svg" alt="">
+      <!-- The two drawings carry the build time, like the style sheet that places them: after an update a browser fetches both anew. -->
+      <img class="crown" src="imgs/grape_crown.svg?v={{ site.time | date: '%s' }}" alt="">
+      <img class="necklace" src="imgs/grape_necklace.svg?v={{ site.time | date: '%s' }}" alt="">
       <span class="cat-tag">Dress me up</span>
     </button>
     <figcaption><strong>Purple 葡萄</strong><span>British Longhair, lilac golden shaded girl with green eyes</span></figcaption>
