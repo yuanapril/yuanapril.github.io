@@ -29,7 +29,7 @@ My research focuses on **grounding pretrained multimodal models in interactive w
 (A) **Physics-aware omnimodal representations** ([DiffuVST](https://aclanthology.org/2023.findings-emnlp.126/){: .digital} [Findings of EMNLP 2023], [person Re-ID](https://dl.acm.org/doi/abs/10.1145/3552437.3555692){: .physical} [ACMMM 2022 workshop], and time series forecasting [2022])
 {: .direction}
 
-(B) **Agent harness evolution** that captures domain physics ([Harness-MAP](https://harness-map.github.io/){: .digital} [Preprint], [O-VAD](https://o-vad.github.io/){: .physical} [ECCV 2026], [O-JAT](https://o-jat.github.io/){: .physical}, and [SpeakOut](https://drive.google.com/file/d/1Cld1n7yeURCJH_tsa8Z_pG_sF3j9kN73/view?usp=drive_link){: .personal} [master's thesis 2024])
+(B) **Agent harness evolution** that captures domain physics ([Harness-MAP](https://harness-map.github.io/){: .digital} [Preprint], [O-VAD](https://o-vad.github.io/){: .physical} [ECCV 2026], [O-JAT](https://o-jat.github.io/){: .physical} [Preprint 2026], and [SpeakOut](https://drive.google.com/file/d/1Cld1n7yeURCJH_tsa8Z_pG_sF3j9kN73/view?usp=drive_link){: .personal} [master's thesis 2024])
 {: .direction}
 
 <!-- Folded by default. The "Research agenda" button above opens and closes everything in this block. -->
