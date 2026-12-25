@@ -141,8 +141,8 @@ hr {
     }
 }
 
-/* Name on top, menu below, both centred. With four menu entries the name and the menu need about 575px
-   side by side, which only fits above 650px. */
+/* Name on top, menu below, both centred. With four menu entries the name and the menu need about 530px
+   side by side, and below 650px the text column is narrower than that. */
 @media (max-width: 650px) {
 	.navbar {
 		text-align: center;
@@ -174,12 +174,6 @@ hr {
 		margin: 0;
 	}
 }
-/* On small phones the menu text is a little smaller, so the four entries stay on one line. */
-@media (max-width: 400px) {
-	#navlist {
-		font-size: 15px;
-	}
-}
 .subline {
 	color: #888;
 	font-style:italic;
@@ -191,3 +185,4 @@ hr {
 @import "tables";
 @import "research";
 @import "misc";
+@import "home";

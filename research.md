@@ -1,4 +1,5 @@
 ## Selected Publications
+{: #research}
 
 Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ&hl=en) for the complete list.
 
@@ -6,7 +7,7 @@ Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ
 
 <div class="publication-item">
   <div class="pub-image">
-    <img src="imgs/harness_map.svg" alt="Harness-MAP overview: naive search in harness space compared with resolution-adaptive search over a structure-token map">
+    <img src="imgs/harness_map.svg" width="597" height="632" loading="lazy" alt="Harness-MAP overview: naive search in harness space compared with resolution-adaptive search over a structure-token map">
     <div class="pub-tag">arXiv 2026</div>
   </div>
   <div class="pub-content">
@@ -31,7 +32,7 @@ Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ
 
 <div class="publication-item">
   <div class="pub-image">
-    <img src="imgs/ipad.gif" alt="ST-VAD Teaser">
+    <img src="imgs/ipad.gif" width="256" height="256" loading="lazy" alt="ST-VAD Teaser">
     <div class="pub-tag">ECCV 2026</div>
     
   </div>
@@ -41,8 +42,9 @@ Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ
     <p class="pub-authors"><strong>Mei Yuan</strong>, Qi Long, Qifeng Wu, Zhenyang Li, Yizhou Zhao, Lei Wang, Yang Liu, Min Xu</p>
     <p class="pub-venue">Published at ECCV 2026</p>
     <div class="pub-links">
-      <a href="https://drive.google.com/file/d/1kE6cSwALmTYqyC2leGMQvrLtCSFhlk8t/view?usp=drive_link" class="pub-link">📄 Paper</a>
-      <a href="#" class="pub-link">📊 Project</a>
+      <a href="https://arxiv.org/abs/2607.18142" class="pub-link">📄 Paper</a>
+      <a href="https://o-vad.github.io/" class="pub-link">🌐 Project</a>
+      <a href="https://eccv.ecva.net/virtual/2026/poster/4659" class="pub-link">🖼️ Poster</a>
     </div>
     <details class="pub-tldr-collapsible">
       <summary>
@@ -57,7 +59,7 @@ Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ
 
 <div class="publication-item">
   <div class="pub-image">
-    <img src="imgs/ojat.png" alt="O-JAT teaser comparing zero-shot models, existing agents, and object-centric joint agentic training">
+    <img src="imgs/ojat.png" width="1200" height="623" loading="lazy" alt="O-JAT teaser comparing zero-shot models, existing agents, and object-centric joint agentic training">
     <div class="pub-tag">arXiv 2026</div>
   </div>
   <div class="pub-content">
@@ -109,7 +111,7 @@ Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ
 
 <div class="publication-item">
   <div class="pub-image">
-    <img src="imgs/speakout.png" alt="Pronunciation Coaching System">
+    <img src="imgs/speakout.png" width="993" height="562" loading="lazy" alt="Pronunciation Coaching System">
     <!-- <div class="pub-tag">CHI 2026</div> -->
     <div class="pub-tag">Master's Thesis</div>
   </div>
@@ -120,7 +122,6 @@ Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ
     <p class="pub-venue">Brief version of master's thesis</p>
     <div class="pub-links">
       <a href="https://drive.google.com/file/d/1Cld1n7yeURCJH_tsa8Z_pG_sF3j9kN73/view?usp=drive_link" class="pub-link">📄 Paper</a>
-      <a href="#" class="pub-link">🎯 Demo</a>
     </div>
     <details class="pub-tldr-collapsible">
       <summary>
@@ -160,7 +161,7 @@ Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ
 
 <div class="publication-item">
   <div class="pub-image">
-    <img src="imgs/vst.png" alt="DiffuVST Visual Storytelling">
+    <img src="imgs/vst.png" width="988" height="620" loading="lazy" alt="DiffuVST Visual Storytelling">
     <div class="pub-tag">EMNLP 2023</div>
   </div>
   <div class="pub-content">
@@ -169,8 +170,7 @@ Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ
     <p class="pub-authors">Shengguang Wu, <strong>Mei Yuan</strong>, Qi Su</p>
     <p class="pub-venue">Findings of EMNLP 2023</p>
     <div class="pub-links">
-      <a href="https://arxiv.org/pdf/2312.07066v1" class="pub-link">📄 Paper</a>
-      <a href="#" class="pub-link">🌐 Project</a>
+      <a href="https://aclanthology.org/2023.findings-emnlp.126/" class="pub-link">📄 Paper</a>
     </div>
     <details class="pub-tldr-collapsible">
       <summary>
@@ -185,7 +185,7 @@ Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ
 
 <div class="publication-item">
   <div class="pub-image">
-    <img src="imgs/reid.png" alt="Person Re-identification">
+    <img src="imgs/reid.png" width="1062" height="476" loading="lazy" alt="Person Re-identification">
     <div class="pub-tag">ACM MM 2022</div>
   </div>
   <div class="pub-content">

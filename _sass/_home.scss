@@ -1,0 +1,115 @@
+@import "vars";
+
+/* Home page: every section on one page, with a floating contents box (the "toc" block at the top of index.md).
+   Wide windows: the box sits in the left margin, beside the text column.
+   Narrower windows: it is a bar at the bottom of the window. */
+
+$toc-wide: 1064px;
+$toc-ink: #222;
+$toc-line: #e6e6e6;
+
+/* Entries of the box glide to their section, unless the visitor asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+    .home {
+        scroll-behavior: smooth;
+    }
+}
+/* A section heading stops a little below the top of the window. */
+#research, #teaching, #misc {
+    scroll-margin-top: 24px;
+}
+.home .content {
+    padding-bottom: 48px;
+    /* The box takes no room, so the first paragraph keeps its space under the header line. */
+    > .toc + p {
+        margin-top: 28px;
+    }
+}
+
+.toc {
+    position: fixed;
+    z-index: 20;
+    top: calc(50% - 84px);
+    right: calc(50% + #{$max-width / 2 + 56px});
+    display: flex;
+    flex-direction: column;
+    padding: 14px 12px 12px 14px;
+    border: 1px solid $toc-line;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    font-size: 15px;
+    line-height: 1.3;
+    a {
+        padding: 5px 6px 5px 12px;
+        border-left: 2px solid $toc-line;
+        color: #666;
+        white-space: nowrap;
+        &:hover {
+            color: $toc-ink;
+            text-decoration: none;
+        }
+        &:focus-visible {
+            outline: 2px solid #1f7f63;
+            outline-offset: 2px;
+        }
+        /* The section being read */
+        &[aria-current] {
+            border-left-color: $accent;
+            color: $toc-ink;
+        }
+    }
+}
+.toc-title {
+    margin: 0 0 8px 2px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #757575;
+}
+
+@media (max-width: $toc-wide - 1px) {
+    .home .content {
+        padding-bottom: 96px;
+    }
+    .toc {
+        top: auto;
+        bottom: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        left: 8px;
+        right: 8px;
+        width: -webkit-fit-content;
+        width: -moz-fit-content;
+        width: fit-content;
+        margin: 0 auto;
+        flex-direction: row;
+        padding: 4px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.94);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+        font-size: 14.5px;
+        a {
+            padding: 8px 13px;
+            border-left: 0;
+            border-radius: 18px;
+            &[aria-current] {
+                background: #e4f1e8;
+            }
+        }
+    }
+    .toc-title {
+        display: none;
+    }
+}
+@media (max-width: 360px) {
+    .toc a {
+        padding: 8px 10px;
+    }
+}
+@media print {
+    .toc {
+        display: none;
+    }
+}

@@ -1,4 +1,5 @@
-## Miscellaneous
+## Misc.
+{: #misc}
 
 ### Pets
 
@@ -15,7 +16,7 @@ I have two cute cats, Pooh and Purple. You can play with them by clicking.
       <img class="treat nugget t4" src="imgs/cookie_nugget.svg" alt="">
       <span class="cat-tag">Feed me</span>
     </button>
-    <figcaption><strong>Pooh 噗噗</strong><span>British Longhair, golden point boy with blue eyes</span></figcaption>
+    <figcaption><strong>Pooh 噗噗</strong><span>British Longhair, golden shaded boy with blue eyes</span></figcaption>
   </figure>
   <figure class="cat">
     <button type="button" id="purple" class="cat-stage" aria-pressed="false" aria-label="Dress Purple up">
