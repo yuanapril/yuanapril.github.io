@@ -15,7 +15,7 @@ I received my Master's degree in Computational Linguistic Engineering from **Pek
 
 I have interned at [Apple AI/ML](https://machinelearning.apple.com/), where I led pilot LLM application projects for the sales sector, and at the [PKU-ByteDance Digital Humanities Open Lab](https://pkudh.org/), with a focus on NLP for history and art. Additionally, I co-founded [TextPanda](http://textpanda.cn), an intelligent writing platform featuring our Chinese Spelling Check model '**Zous-1B**'.
 
-My research focuses on **grounding pretrained multimodal models in interactive worlds**, across <span class="env digital">digital</span>, <span class="env physical">physical</span>, and <span class="env personal">personal</span> environments. <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="research-agenda">Research agenda</button>
+My research focuses on **grounding pretrained multimodal models in interactive worlds**, across <span class="env digital">digital</span>, <span class="env physical">physical</span>, and <span class="env personal">personal</span> environments. <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="research-agenda">my research agenda</button>
 
 (A) **Physics-aware representations** ([DiffuVST](https://aclanthology.org/2023.findings-emnlp.126/){: .digital} [Findings of EMNLP 2023], [person Re-ID](https://dl.acm.org/doi/abs/10.1145/3552437.3555692){: .physical} [ACMMM 2022 workshop], and time series forecasting)
 {: .direction}
