@@ -22,7 +22,7 @@ I received my Master's degree in Computational Linguistic Engineering from **Pek
 
 <!-- I have interned at Apple Inc., where I led pilot LLM application projects for the sales sector. Additionally, I co-founded <a href="http://textpanda.cn">TextPanda</a>, an intelligent writing platform featuring our Chinese Spelling Check model '**Zous-1B**'. -->
 
-I have interned at [Apple AI/ML](https://machinelearning.apple.com/), where I led pilot LLM application projects for the sales sector, and at the [PKU-ByteDance Digital Humanities Open Lab](https://pkudh.org/), with a focus on NLP for history and art. Additionally, I co-founded [TextPanda](http://textpanda.cn), an intelligent writing platform featuring our Chinese Spelling Check model '**Zous-1B**'.
+I have interned at [Apple AI/ML](https://machinelearning.apple.com/), where I led pilot LLM application projects for the sales sector, and at the [PKU-ByteDance Digital Humanities Open Lab](https://pkudh.org/), with a focus on NLP for history and art. Additionally, I co-founded [TextPanda](http://textpanda.cn), an intelligent writing platform featuring our Chinese Spelling Check model 'Zous-1B'.
 
 My research focuses on **grounding pretrained multimodal models in interactive worlds**, across <span class="env digital">digital</span>, <span class="env physical">physical</span>, and <span class="env personal">personal</span> environments. <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="research-agenda">my research agenda</button>
 
