@@ -14,7 +14,8 @@
     width: 220px;
 }
 
-.pub-image img {
+/* A picture, or a demo video in its place. */
+.pub-image img, .pub-image video {
     width: 100%;
     height: auto;
     object-fit: contain;
@@ -23,7 +24,7 @@
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.pub-image img:hover {
+.pub-image img:hover, .pub-image video:hover {
     transform: translateY(-3px);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
@@ -188,7 +189,7 @@
         margin: 0 auto;
     }
     
-    .pub-image img {
+    .pub-image img, .pub-image video {
         width: 100%;
         height: auto;
     }

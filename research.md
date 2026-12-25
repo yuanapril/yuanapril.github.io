@@ -32,7 +32,8 @@ Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ
 
 <div class="publication-item">
   <div class="pub-image">
-    <img src="imgs/ipad.gif" width="256" height="256" loading="lazy" alt="ST-VAD Teaser">
+    <!-- Demo video. The file has black bars at its sides: the style shows only the 972x720 picture in the middle. -->
+    <video src="imgs/o-vad-demo.mp4" poster="imgs/o-vad-demo.jpg" width="972" height="720" style="aspect-ratio: 972 / 720; object-fit: cover;" loop muted playsinline preload="none" aria-label="O-VAD demo video"></video>
     <div class="pub-tag">ECCV 2026</div>
     
   </div>
@@ -207,3 +208,30 @@ Also see [Google Scholar](https://scholar.google.com/citations?user=q4kZ8WMAAAAJ
 </div>
 
 ---
+
+<script>
+  // Demo videos in the list above play like a GIF, without sound and in a loop. A video is only downloaded and
+  // played while it is on screen. Visitors who ask their system for less motion get the still picture with a
+  // play button instead, and so does everyone if the browser refuses to start it.
+  (function () {
+    var videos = [].slice.call(document.querySelectorAll('.pub-image video'));
+    if (!videos.length) { return; }
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still || !('IntersectionObserver' in window)) {
+      videos.forEach(function (v) { v.controls = true; });
+      return;
+    }
+    var watch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target, started;
+        if (!e.isIntersecting) { v.pause(); return; }
+        v.muted = true;
+        started = v.play();
+        if (started && started.catch) {
+          started.catch(function (err) { if (err && err.name === 'NotAllowedError') { v.controls = true; } });
+        }
+      });
+    }, { rootMargin: '150px 0px' });
+    videos.forEach(function (v) { watch.observe(v); });
+  })();
+</script>
