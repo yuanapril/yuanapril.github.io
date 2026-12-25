@@ -1,47 +1,63 @@
 /* Miscellaneous page: two cat stickers that react to the mouse.
    Pooh opens his mouth and eats cookies after a click. Purple puts on a grape crown and necklace. */
 
+$cat-tag: #1f7f63;
+
+/* The row is a little wider than the text column, so that the two one-line captions fit side by side. */
 .cats {
     display: flex;
-    justify-content: space-evenly;
     align-items: flex-end;
-    gap: 24px;
-    margin: 1.5em 0 2.5em;
+    margin: 1.5em -40px 2.5em;
 }
+/* Two equal halves. Each cat and its caption are centred in their half. */
 .cat {
+    flex: 1 1 0;
+    min-width: 0;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    &:first-child { flex: 0 1 215px; }
-    &:last-child { flex: 0 1 250px; }
+    /* Name on one line, breed on one line. Neither wraps; a line that is wider than its half stays centred. */
     figcaption {
         margin-top: 0.7em;
         font-size: 0.9em;
-        line-height: 1.4;
+        line-height: 1.45;
         color: #666;
+        white-space: nowrap;
         strong {
             display: block;
+            font-family: 'Source Serif Pro', 'KaiTiWeb', serif;
             font-size: 1.15em;
             color: #222;
+        }
+        /* on narrow phones the breed line shrinks with the screen, so it still fits on one line */
+        span {
+            display: block;
+            font-size: 1em;
+            font-size: unquote("min(1em, 3.45vw)");
         }
     }
 }
 .cat-stage {
     position: relative;
     display: block;
-    width: 100%;
+    width: 290px;   /* both cats are cut to the same frame, so the same width shows them at the same size */
+    max-width: 100%;
     margin: 0;
     padding: 0;
     border: 0;
     background: none;
     font: inherit;
+    color: inherit;
     cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
     -webkit-tap-highlight-color: transparent;
     transition: transform 0.25s ease;
-    &:hover, &:focus-visible {
-        transform: rotate(-2deg) scale(1.03);
-    }
     &:focus-visible {
-        outline: 2px solid #7bb78c;
+        transform: rotate(-2deg) scale(1.03);
+        outline: 2px solid $cat-tag;
         outline-offset: 6px;
         border-radius: 12px;
     }
@@ -49,23 +65,31 @@
     .cat-pic {
         display: block;
         width: 100%;
+        height: auto;
         filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22)) drop-shadow(0 5px 12px rgba(0, 0, 0, 0.12));
+    }
+}
+@media (hover: hover) {
+    .cat-stage:hover {
+        transform: rotate(-2deg) scale(1.03);
     }
 }
 
 /* "Feed me" / "Dress me up": shown on hover and keyboard focus, and always on touch screens. */
 .cat-tag {
     position: absolute;
+    z-index: 2;
     top: 3%;
     right: -4%;
     padding: 0.25em 0.8em;
     border-radius: 1em;
-    background: #7bb78c;
+    background: $cat-tag;
     color: #fff;
     font-size: 0.9em;
     font-weight: 600;
+    line-height: 1.4;
     white-space: nowrap;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     opacity: 0;
     transform: translateY(6px) scale(0.9);
     transition: opacity 0.2s ease, transform 0.2s ease;
@@ -76,7 +100,7 @@
         left: 18%;
         bottom: -5px;
         border: 6px solid transparent;
-        border-top-color: #7bb78c;
+        border-top-color: $cat-tag;
         border-bottom: 0;
     }
     .cat-stage:hover &, .cat-stage:focus-visible & {
@@ -96,68 +120,93 @@
         top: 0;
         left: 0;
         opacity: 0;
+        transform-origin: 50% 100%;
     }
+    &.eating { z-index: 1; }   /* the cookies fly in front of Purple's picture */
     &.eating .open { opacity: 1; }
     &.eating .sit { opacity: 0; }
     &.eating .cat-tag { opacity: 0; }
-    /* Each cookie starts beside him and flies to his mouth, at 38% / 29% of the frame. */
+    /* Cookies. --x / --y is where each one starts, in percent of the frame. They all end in his mouth,
+       at 38% / 28.5%. The fish are turned to face the way they fly, the nuggets spin. */
     .treat {
         position: absolute;
         left: 38%;
-        top: 29%;
-        width: 17%;
+        top: 28.5%;
         opacity: 0;
         transform: translate(-50%, -50%);
+        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
         pointer-events: none;
     }
-    .t1 { --x: -330%; --y: -90%; --r: -40deg; }
-    .t2 { --x: 380%; --y: -150%; --r: 50deg; }
-    .t3 { --x: -300%; --y: 260%; --r: 30deg; }
-    .t4 { --x: 400%; --y: 120%; --r: -60deg; }
-    &.eating .treat { animation: cat-treat 0.6s ease-in both; }
-    &.eating .t1 { animation-delay: 0.25s; }
-    &.eating .t2 { animation-delay: 0.75s; }
-    &.eating .t3 { animation-delay: 1.25s; }
-    &.eating .t4 { animation-delay: 1.75s; }
+    .fish { width: 24%; }
+    .nugget { width: 17%; }
+    .t1 { --x: -22%; --y: 6%; --r0: 26deg; --r1: 26deg; }
+    .t2 { --x: 108%; --y: 2%; --r0: 0deg; --r1: -200deg; }
+    .t3 { --x: -24%; --y: 52%; --r0: -26deg; --r1: -26deg; }
+    .t4 { --x: 112%; --y: 40%; --r0: 0deg; --r1: 220deg; }
+    &.eating .treat { animation: cat-treat 0.7s cubic-bezier(0.5, 0, 0.8, 0.5) both; }
+    &.eating .t1 { animation-delay: 0.2s; }
+    &.eating .t2 { animation-delay: 0.7s; }
+    &.eating .t3 { animation-delay: 1.2s; }
+    &.eating .t4 { animation-delay: 1.7s; }
+    /* a small munch each time a cookie arrives */
+    &.eating .open { animation: cat-chomp 0.5s ease-in-out 0.65s 4; }
 }
 @keyframes cat-treat {
     0% {
+        left: var(--x);
+        top: var(--y);
         opacity: 0;
-        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r));
+        transform: translate(-50%, -50%) rotate(var(--r0)) scale(1);
     }
     15%, 85% {
         opacity: 1;
     }
     100% {
+        left: 38%;
+        top: 28.5%;
         opacity: 0;
-        transform: translate(-50%, -50%) rotate(0deg) scale(0.3);
+        transform: translate(-50%, -50%) rotate(var(--r1)) scale(0.35);
     }
 }
+@keyframes cat-chomp {
+    0%, 100% { transform: none; }
+    50% { transform: scale(1.015, 0.985); }
+}
 
-/* Purple. The crown drops onto her head and the necklace appears under her chin. */
+/* Purple. Her picture has empty room above her head for the crown, so she is as tall as Pooh below it.
+   The crown drops onto her head and the necklace appears under her chin.
+   The crown turns around the middle of its lower edge, which sits on her forehead at 56.3% / 21.8% of the picture;
+   her head is tilted by about 10 degrees. */
 #purple {
+    .cat-tag {
+        top: 8%;
+        right: -10%;
+    }
+    &.dressed .cat-tag { opacity: 0; }
     .crown, .necklace {
         position: absolute;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+        transition: opacity 0.25s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .crown {
-        left: 36%;
-        top: 2%;
-        width: 34%;
-        transform: translateY(-60%) rotate(-10deg);
+        left: 33.4%;
+        top: 5%;
+        width: 45.8%;
+        transform-origin: 50% 98.1%;
+        transform: translateY(-45%) rotate(-8deg);
+        filter: drop-shadow(0 2px 2px rgba(60, 30, 0, 0.35));
     }
     .necklace {
-        left: 31%;
-        top: 60%;
-        width: 44%;
+        left: 32.7%;
+        top: 47.1%;
+        width: 40.7%;
         transform: scale(0.6);
+        filter: drop-shadow(0 1px 1.5px rgba(60, 30, 0, 0.4));
     }
     &.dressed .crown {
         opacity: 1;
-        transform: rotate(9deg);
+        transform: rotate(10deg);
     }
     &.dressed .necklace {
         opacity: 1;
@@ -165,22 +214,36 @@
     }
 }
 
-@media (max-width: 480px) {
+/* Up to 800px the two one-line captions no longer fit side by side: one cat under the other. */
+@media (max-width: 800px) {
     .cats {
         flex-direction: column;
-        align-items: center;
+        align-items: stretch;
         gap: 36px;
+        margin-left: 0;
+        margin-right: 0;
     }
-    .cat:first-child, .cat:last-child {
+    .cat {
         flex: none;
-        width: 70%;
+    }
+    .cat-stage {
+        width: 72%;
+        max-width: 290px;
     }
 }
 @media (prefers-reduced-motion: reduce) {
     .cat-stage, .cat-tag, #purple .crown, #purple .necklace {
         transition: none;
     }
+    #pooh.eating .open {
+        animation: none;
+    }
+    /* no flight: the cookies wait beside him and are gone when he closes his mouth */
     #pooh.eating .treat {
         animation: none;
+        left: var(--x);
+        top: var(--y);
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(var(--r0));
     }
 }

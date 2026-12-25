@@ -1,6 +1,7 @@
 @import "vars";
 
-/* Kaiti for the Chinese name in the page title. The font file only holds the two characters of the name. */
+/* Kaiti for the Chinese names: the one in the page title and the two cats' names on the Miscellaneous page.
+   The font file only holds these five characters. */
 @font-face {
     font-family: 'KaiTiWeb';
     src: url('../fonts/kaiti-name.woff2') format('woff2');

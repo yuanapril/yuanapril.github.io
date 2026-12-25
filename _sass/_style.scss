@@ -141,7 +141,9 @@ hr {
     }
 }
 
-@media (max-width: 500px) {
+/* Name on top, menu below, both centred. With four menu entries the name and the menu need about 575px
+   side by side, which only fits above 650px. */
+@media (max-width: 650px) {
 	.navbar {
 		text-align: center;
 		padding: 50px 0px 0px 0px;
@@ -170,6 +172,12 @@ hr {
 	}
 	#navlist li.nav-list {
 		margin: 0;
+	}
+}
+/* On small phones the menu text is a little smaller, so the four entries stay on one line. */
+@media (max-width: 400px) {
+	#navlist {
+		font-size: 15px;
 	}
 }
 .subline {
